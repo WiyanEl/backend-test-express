@@ -11,8 +11,10 @@ export const profile = async (req: Request, res: Response) => {
 
     return successResponse(res, result, 'Sukses')
   } catch (error: any) {
-    const statusCode = error.statusCode || 500
-    return errorResponse(res, error.message, statusCode)
+    const err = error as any
+    const statusCode = err.statusCode || 500
+
+    return errorResponse(res, err.message, statusCode)
   }
 }
 
@@ -28,8 +30,9 @@ export const update = async (req: Request, res: Response) => {
 
     return successResponse(res, result, 'Update Pofile berhasil')
   } catch (error: any) {
-    const statusCode = error.statusCode || 500
-    return errorResponse(res, error.message, statusCode)
+    const err = error as any
+    const statusCode = err.statusCode || 500
+    return errorResponse(res, err.message, statusCode)
   }
 }
 
@@ -53,10 +56,11 @@ export const uploadProfileImage = async (req: Request, res: Response) => {
       'Update Profile Image berhasil'
     )
   } catch (error: any) {
+    const err = error as any
     return errorResponse(
       res,
-      error.message,
-      error.statusCode || 500
+      err.message,
+      err.statusCode || 500
     )
   }
 }

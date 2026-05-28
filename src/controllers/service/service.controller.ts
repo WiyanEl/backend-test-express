@@ -8,7 +8,9 @@ export const getAllService = async (req: Request, res: Response) => {
 
     return successResponse(res, result, 'Sukses')
   } catch (error: any) {
-    const statusCode = error.statusCode || 500
-    return errorResponse(res, error.message, statusCode)
+    const err = error as any
+    const statusCode = err.statusCode || 500
+
+    return errorResponse(res, err.message, statusCode)
   }
 }

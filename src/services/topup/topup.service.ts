@@ -1,4 +1,4 @@
-import prisma from "../../../lib/prisma"
+import prisma from "../../lib/prisma"
 import { walletRepository } from "../../repositories/wallet.reporitory"
 import { transactionRepository } from "../../repositories/transaction.repository"
 import { generateInvoice } from '../transaction/transaction.service'

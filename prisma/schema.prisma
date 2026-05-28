@@ -57,7 +57,7 @@ model Transaction {
   id               Int @id @default(autoincrement())
   user_id          Int
   service_id       Int?
-  invoice_number   String @unique @default("")
+  invoice_number   String?
   amount           Int
   transaction_type String
   description      String?

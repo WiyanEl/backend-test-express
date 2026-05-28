@@ -1,8 +1,8 @@
-import prisma from "../../../lib/prisma"
+import prisma from "../../lib/prisma"
 import { walletRepository } from "../../repositories/wallet.reporitory"
 import { transactionRepository } from "../../repositories/transaction.repository"
 import { serviceRepository } from "../../repositories/service.repository"
-import { errorResponse } from "../../utils/response.util"
+import { errorResponse } from "../../utils/response"
 
 export const transactionService = async (userId: number, payload: { service_code: string }) => {
   const service = await serviceRepository.findByCode(payload.service_code)

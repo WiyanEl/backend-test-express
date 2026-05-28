@@ -1,10 +1,13 @@
-import prisma from '../../lib/prisma'
+import prisma from '../lib/prisma'
 
 export const transactionRepository = {
   create: async(data: {
     user_id: number
     amount: number
-    transaction_type: "TOPUP" | "PAYMENT"
+    transaction_type: "TOPUP" | "PAYMENT",
+    invoice_number: string
+    service_id?: number
+    description?: string
   }) => {
     return prisma.transaction.create({ data })
   },

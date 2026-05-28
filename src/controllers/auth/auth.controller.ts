@@ -14,8 +14,10 @@ export const register = async (req: Request, res: Response) => {
 
     return successResponse(res, null, 'Registrasi berhasil silahkan login')
   } catch (error) {
-    const statusCode = error.statusCode || 500
-    return errorResponse(res, error.message, statusCode)
+    const err = error as any
+    const statusCode = err.statusCode || 500
+
+    return errorResponse(res, err.message, statusCode)
   }
 }
 
@@ -30,7 +32,9 @@ export const login = async (req: Request, res: Response) => {
 
     return successResponse(res, { token }, 'Login Sukses')
   } catch (error) {
-    const statusCode = error.statusCode || 500
-    return errorResponse(res, error.message, statusCode)
+    const err = error as any
+    const statusCode = err.statusCode || 500
+
+    return errorResponse(res, err.message, statusCode)
   }
 }
