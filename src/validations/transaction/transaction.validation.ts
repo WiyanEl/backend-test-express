@@ -1,0 +1,7 @@
+export const transactionValidation = (data: any) => {
+  const { service_code } = data
+
+  if (!service_code) {
+    return "Kode layanan wajib diisi";
+  }
+}
